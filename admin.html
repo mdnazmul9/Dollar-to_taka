@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+body{font-family:sans-serif;background:#f0f0f0;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#16a34a;color:white;border:none;border-radius:10px;font-size:16px}
+.card{background:#f8fafc;padding:15px;border-radius:10px;margin:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="box" id="loginBox">
+<h2>🔐 Admin Login</h2>
+<input type="password" id="pass" placeholder="পাসওয়ার্ড দাও">
+<button onclick="login()">ঢুকো</button>
+<p>প্রথম পাসওয়ার্ড: 1234</p>
+</div>
+<div class="box hidden" id="adminBox">
+<h2>👑 আমার মেইন জায়গা</h2>
+<div class="card">👥 মোট ভিজিটর: <b id="visitors">0</b></div>
+<div class="card">🧮 মোট হিসাব: <b id="calc">0</b> বার</div>
+<div class="card">💰 আনুমানিক ইনকাম: <b id="income">0</b> টাকা</div>
+<div class="card">📅 আজ: <b id="date"></b></div>
+<button onclick="location.href='index.html'">ক্যালকুলেটরে যাও</button>
+</div>
+<script>
+function login(){
+if(document.getElementById('pass').value==='1234'){
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('adminBox').classList.remove('hidden');
+document.getElementById('visitors').innerText=localStorage.getItem('visitors')||0;
+document.getElementById('calc').innerText=localStorage.getItem('calc')||0;
+document.getElementById('income').innerText=(localStorage.getItem('calc')||0)*0.5;
+document.getElementById('date').innerText=new Date().toLocaleDateString('bn-BD');
+}else{alert('ভুল পাসওয়ার্ড!');}
+}
+</script>
+</body>
+</html>
