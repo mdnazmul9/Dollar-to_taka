@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar to Taka Converter</title>
+<style>
+body{font-family:sans-serif;background:#e8f5e9;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:15px}
+.card{background:#fff;width:100%;max-width:400px;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.1);text-align:center}
+h1{color:#1b5e20;margin:0 0 5px}
+p{color:#666;font-size:14px}
+input{width:100%;padding:15px;font-size:22px;border:2px solid #c8e6c9;border-radius:12px;outline:none;box-sizing:border-box;text-align:center;font-weight:bold}
+input:focus{border-color:#2e7d32}
+.rate{background:#e8f5e9;padding:10px;border-radius:10px;margin:15px 0;color:#2e7d32;font-weight:bold}
+.result{font-size:32px;font-weight:bold;color:#1b5e20;margin:15px 0}
+.btn{background:#2e7d32;color:#fff;border:none;padding:14px;width:100%;border-radius:12px;font-size:18px;font-weight:bold}
+small{color:#999}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💵 Dollar to Taka</h1>
+<p>ডলার থেকে টাকা হিসাব করুন</p>
+<input type="number" id="dollar" placeholder="ডলার লিখুন" value="1" oninput="calc()">
+<div class="rate">আজকের রেট: ১ ডলার = ১২১.৫০ টাকা</div>
+<div class="result" id="result">১২১.৫০ ৳</div>
+<button class="btn" onclick="calc()">হিসাব করুন</button><br><br>
+<small>Made by mdnazmul9</small>
+</div>
+<script>
+function calc(){
+let d=document.getElementById('dollar').value||0;
+let t=d*121.50;
+document.getElementById('result').innerText=t.toFixed(2)+' ৳';
+}
+calc();
+</script>
+</body>
+</html>
